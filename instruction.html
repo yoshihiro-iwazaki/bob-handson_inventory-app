@@ -575,7 +575,7 @@
                     <td>シナリオ③ MCP（context7）設定 &amp; カスタムモード（<code>🐼 実装モード</code>）作成 &amp; 機能追加</td>
                 </tr>
                 <tr>
-                    <td>シナリオ④ Skills 作成（<code>review</code> スキル）＆ コードレビュー実施</td>
+                    <td>シナリオ④ Skills 作成（<code>review-mode</code> スキル）＆ コードレビュー実施</td>
                 </tr>
             </tbody>
         </table>
@@ -988,6 +988,34 @@ Press CTRL+C to quit
             <li><code>app.py</code>と<code>data_manager.py</code>ファイルを修正</li>
             <li>読みにくいコードをルールに従って再構成し、読みやすくする</li>
         </ul>
+
+        <h4>STEP4: AGENTS.md を最新化する（<code>/init</code> の再実行）</h4>
+        
+        <p>
+            シナリオ①で <code>/init</code> を実行した時点では、規約ファイルも Rules もまだありませんでした。
+            そのため <code>AGENTS.md</code> には<strong>修正前のコードから読み取ったスタイル</strong>が記録されています。
+            Rules を追加し、コードも整えた今の状態で <code>/init</code> を再実行して、内容を最新化します。
+        </p>
+        
+        <p><strong>実施プロンプト</strong></p>
+        
+        <div class="code-block-wrapper">
+            <span class="prompt-hint">✏️ 編集してコピーできます</span>
+            <textarea class="prompt-textarea" spellcheck="false" rows="1">/init</textarea>
+        </div>
+        
+        <p><strong>Bobの動作イメージ</strong></p>
+        
+        <ul>
+            <li><code>AGENTS.md</code> と <code>.bob/rules-agent/AGENTS.md</code> を、Rules と修正後のコードに基づいて再生成する</li>
+            <li>スタイルに関する記述が、シナリオ①の時点の内容から更新される</li>
+        </ul>
+        
+        <div class="note">
+            <strong>ポイント:</strong> <code>/init</code> は最初に一度だけ実行するコマンドではありません。
+            規約を追加したときや大きな変更を加えたときに<strong>再実行してコンテキストを更新する</strong>のが本来の使い方です。
+            再生成後は <code>AGENTS.md</code> を開き、スタイルに関する記述が <code>.bob/rules/</code> の Rules と矛盾していないか確認してください。
+        </div>
         
         <h3>学習ポイント</h3>
         
@@ -1002,7 +1030,6 @@ Press CTRL+C to quit
             <li>生成された Rules ドキュメントの内容は必ず確認してください</li>
             <li>カスタムルールは1ファイルでも複数ファイルでも構いません、「どの粒度で分けるか」も考えてもらうと理解が深まります</li>
             <li>早めに完了した方は、HTML向けのRulesドキュメントの生成と適用も試してみてください</li>
-            <li>シナリオ①の <code>/init</code> は規約ファイルが無い状態で動くため、既存コードのスタイルを <code>AGENTS.md</code> と <code>.bob/rules-agent/AGENTS.md</code> に書き込みます。Rules と食い違う記述があれば削除してください（シナリオ③のカスタムモードが引き継ぐことがあります）。</li>
             <li>役割分担の目安は、<strong>規約は <code>.bob/rules/</code>、プロジェクト固有の事実は <code>AGENTS.md</code></strong>。</li>
         </ul>
         
@@ -1155,7 +1182,7 @@ context7でFlask・pandasの公式ドキュメントを参照しながら実装�
         
         <ul>
             <li><code>/create-skill</code> を使って、コードレビュー用の Skill を作成する</li>
-            <li>作成した <code>/review</code> スキルを即座に呼び出し、<code>.bob/rules/</code> の開発標準に基づいたコードレビューを体験する</li>
+            <li>作成した <code>/review-mode</code> スキルを新しいセッションから呼び出し、<code>.bob/rules/</code> の開発標準に基づいたコードレビューを体験する</li>
             <li>一度作ったスキルが繰り返し使える資産になることを理解する</li>
         </ul>
         
@@ -1169,7 +1196,7 @@ context7でFlask・pandasの公式ドキュメントを参照しながら実装�
             <span class="prompt-hint">✏️ 編集してコピーできます</span>
             <textarea class="prompt-textarea" spellcheck="false" rows="5">/create-skill
 
-スキル名は review で、.bob/rules/ の開発標準に基づくレビューに加えて、セキュリティ観点でも作業ディレクトリのコード全体をレビューするスキルを作成してください。
+スキル名は review-mode で、.bob/rules/ の開発標準に基づくレビューに加えて、セキュリティ観点でも作業ディレクトリのコード全体をレビューするスキルを作成してください。
 チェック対象には、ハードコードされた認証情報・APIキー、SQLインジェクション、XSS、入力値検証の欠如、安全でない暗号化処理、詳細すぎるエラー露出などを含めてください。
 検出した問題は重要度（Critical / High / Medium / Low）で分類し、該当ファイル・行番号・リスク内容・修正方法を示してください。</textarea>
         </div>
@@ -1177,12 +1204,12 @@ context7でFlask・pandasの公式ドキュメントを参照しながら実装�
         <p><strong>Bobの動作イメージ</strong></p>
 
         <ul>
-            <li><code>/create-skill</code> で <code>.bob/rules/</code> の開発標準とセキュリティ観点を参照するレビュースキルを <code>.bob/skills/review/SKILL.md</code> に作成</li>
+            <li><code>/create-skill</code> で <code>.bob/rules/</code> の開発標準とセキュリティ観点を参照するレビュースキルを <code>.bob/skills/review-mode/SKILL.md</code> に作成</li>
             <li>規約違反・可読性に加え、認証情報の露出やインジェクション系脆弱性などのセキュリティ観点も含めたチェック項目と、重要度別（Critical / High / Medium / Low）の報告フォーマットをスキル内に定義する</li>
         </ul>
         
         <div class="warning">
-            <strong>⚠️ Note:</strong> 作成したスキルは、<strong>新しいセッション（タスク）を開始しないと <code>/review</code> として呼び出せません</strong>。スキル作成が完了したら、一度新しいタスクを開始してから次の <code>/review</code> に進んでください。
+            <strong>⚠️ Note:</strong> 作成したスキルは、<strong>新しいセッション（タスク）を開始しないと <code>/review-mode</code> として呼び出せません</strong>。スキル作成が完了したら、一度新しいタスクを開始してから次の <code>/review-mode</code> に進んでください。
         </div>
         
         <h4>STEP2: コードレビューの実施</h4>
@@ -1193,13 +1220,13 @@ context7でFlask・pandasの公式ドキュメントを参照しながら実装�
         
         <div class="code-block-wrapper">
             <span class="prompt-hint">✏️ 編集してコピーできます</span>
-            <textarea class="prompt-textarea" spellcheck="false" rows="1">/review</textarea>
+            <textarea class="prompt-textarea" spellcheck="false" rows="1">/review-mode</textarea>
         </div>
         
         <p><strong>Bobの動作イメージ</strong></p>
         
         <ul>
-            <li>作成した <code>/review</code> スキルが <code>.bob/rules/</code> の開発標準を読み込む</li>
+            <li>作成した <code>/review-mode</code> スキルが <code>.bob/rules/</code> の開発標準を読み込む</li>
             <li>作業ディレクトリ全体のコードをレビュー</li>
             <li>規約違反・改善点を整理して報告</li>
         </ul>
@@ -1217,7 +1244,7 @@ context7でFlask・pandasの公式ドキュメントを参照しながら実装�
         
         <ul>
             <li>rules に書いた開発標準をそのままレビュー基準として活用できる — ルールを育てれば、レビューの質も上がる</li>
-            <li>一度スキルを作れば、次回以降は <code>/review</code> の1コマンドで呼び出せる。プロンプトを毎回書く必要がない</li>
+            <li>一度スキルを作れば、次回以降は <code>/review-mode</code> の1コマンドで呼び出せる。プロンプトを毎回書く必要がない</li>
             <li>チームで共有すれば、誰でも同じ基準でレビューを実行できる</li>
         </ul>
         
@@ -1327,7 +1354,7 @@ powershell -c "& ([scriptblock]::Create((irm -Uri https://bob.ibm.com/download/b
         
         <div class="note">
             <strong>キーの種類について:</strong> <strong>Inference</strong> はインスタンスとチームに紐づき、推論リクエスト専用のキーです。追加の指定なしでそのまま使えるため、本ハンズオンではこちらを選択してください。
-            もう一方の <strong>General</strong> を選んだ場合は、実行時に <code>--team-id &lt;team-id&gt;</code> の指定が別途必要になります（例: <code>bob run "/review" --team-id &lt;team-id&gt;</code>）。
+            もう一方の <strong>General</strong> を選んだ場合は、実行時に <code>--team-id &lt;team-id&gt;</code> の指定が別途必要になります（例: <code>bob run "/review-mode" --team-id &lt;team-id&gt;</code>）。
         </div>
         
         <h3>STEP4: 非インタラクティブセッションで Bob Shell を実行</h3>
@@ -1340,9 +1367,9 @@ powershell -c "& ([scriptblock]::Create((irm -Uri https://bob.ibm.com/download/b
         
         <pre><code>$env:BOB_API_KEY="取得したAPI key"</code></pre>
         
-        <p>環境変数に設定したAPI keyを使い、非インタラクティブセッションでシナリオ④で作成した <code>/review</code> スキルを実行します。あらかじめシナリオ④で <code>/review</code> スキルを作成しておいてください。</p>
+        <p>環境変数に設定したAPI keyを使い、非インタラクティブセッションでシナリオ④で作成した <code>/review-mode</code> スキルを実行します。あらかじめシナリオ④で <code>/review-mode</code> スキルを作成しておいてください。</p>
 
-        <pre><code>bob run "/review"</code></pre>
+        <pre><code>bob run "/review-mode"</code></pre>
 
         <p>このコマンドはインタラクティブセッションを開始せず、1回のプロンプトを処理して終了します。<code>.bob/rules/</code> の開発標準とセキュリティ観点に基づくコードレビューが、ブラウザを開かずに実行されます。実行が終わると、かかったコスト・所要時間・ツール呼び出し回数などのサマリが表示されます。CI/CDのパイプラインに組み込めば、コミットやプルリクエストのたびに自動でレビューを走らせる、といった運用も可能です。CI/CDでは、<code>BOB_API_KEY</code>をCI/CDのシークレットとして登録し、ログに出力しないでください。</p>
         
@@ -1447,7 +1474,7 @@ powershell -c "& ([scriptblock]::Create((irm -Uri https://bob.ibm.com/download/b
         
         <ul>
             <li><code>.bob/custom_modes.yaml</code></li>
-            <li><code>.bob/skills/review/SKILL.md</code></li>
+            <li><code>.bob/skills/review-mode/SKILL.md</code></li>
         </ul>
         
         <p>の2点が意図通りか確認してください。</p>
