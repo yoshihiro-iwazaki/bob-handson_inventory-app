@@ -962,14 +962,14 @@ Press CTRL+C to quit
         
         <div class="code-block-wrapper">
             <span class="prompt-hint">✏️ 編集してコピーできます</span>
-            <textarea class="prompt-textarea" spellcheck="false" rows="2">@/python-coding-rules.txt を参考に、python用のコーディング規約を整理して、.bob/rules/ 配下にRulesドキュメントを生成してください。</textarea>
+            <textarea class="prompt-textarea" spellcheck="false" rows="4">@/python-coding-rules.txt を参考に、python用のコーディング規約を整理して、.bob/rules/ 配下にRulesドキュメントを生成してください。
+あわせて AGENTS.md と .bob/rules-*/AGENTS.md のスタイル記述を .bob/rules/ を参照する形に変更してください。現在のコードのスタイルはどこにも書かないでください。</textarea>
         </div>
         
         <p><strong>Bobの動作イメージ</strong></p>
         
         <ul>
-            <li><code>python-coding-rules.txt</code> や <code>AGENTS.md</code> を参照</li>
-            <li>Python向けのコーディング規約を整理する</li>
+            <li><code>python-coding-rules.txt</code> を読み、Python向けのコーディング規約を整理する</li>
             <li><code>.bob/rules/</code> 配下にルールファイルを作成</li>
         </ul>
         
@@ -992,9 +992,8 @@ Press CTRL+C to quit
         <h4>STEP4: AGENTS.md を最新化する（<code>/init</code> の再実行）</h4>
         
         <p>
-            シナリオ①で <code>/init</code> を実行した時点では、規約ファイルも Rules もまだありませんでした。
-            そのため <code>AGENTS.md</code> には<strong>修正前のコードから読み取ったスタイル</strong>が記録されています。
-            Rules を追加し、コードも整えた今の状態で <code>/init</code> を再実行して、内容を最新化します。
+            STEP2 で <code>AGENTS.md</code> の古い記述は整理され、STEP3 でコードも規約どおりに直りました。
+            この状態で <code>/init</code> を再実行し、プロジェクトの説明を最新化します。
         </p>
         
         <p><strong>実施プロンプト</strong></p>
@@ -1007,16 +1006,16 @@ Press CTRL+C to quit
         <p><strong>Bobの動作イメージ</strong></p>
         
         <ul>
-            <li><code>AGENTS.md</code> と <code>.bob/rules-agent/AGENTS.md</code> を、Rules と修正後のコードに基づいて再生成する</li>
-            <li>スタイルに関する記述が、シナリオ①の時点の内容から更新される</li>
+            <li><code>AGENTS.md</code> と モード別の <code>AGENTS.md</code> を、修正後のコードに基づいて更新する</li>
+            <li>実行コマンドやアーキテクチャなど、プロジェクト固有の情報が整理し直される</li>
         </ul>
         
         <div class="note">
             <strong>ポイント:</strong> <code>/init</code> は最初に一度だけ実行するコマンドではありません。
             規約を追加したときや大きな変更を加えたときに<strong>再実行してコンテキストを更新する</strong>のが本来の使い方です。
-            再生成後は <code>AGENTS.md</code> を開き、スタイルに関する記述が <code>.bob/rules/</code> の Rules と矛盾していないか確認してください。
         </div>
         
+
         <h3>学習ポイント</h3>
         
         <ul>
