@@ -93,6 +93,10 @@ python app.py
 
 ```
 inventory-app/
+├── .bob
+│   └── skills
+│       └── handson-survey
+│           └── SKILL.md                  #ハンズオン後アンケート用のSkill
 ├── data
 │   ├── history.csv
 │   └── products.csv

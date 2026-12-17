@@ -8,6 +8,8 @@ IBM Bob ハンズオン用リポジトリです。
   - 本リポジトリの**コード本体**です。ハンズオンの題材となる在庫管理アプリケーション（Flask + pandas）が入っています。セットアップ手順・機能詳細は [`inventory-app/README.md`](./inventory-app/README.md) を参照してください。
 - **ハンズオンのシナリオ手順** 
   👉 **https://yoshihiro-iwazaki.github.io/bob-handson_inventory-app/instruction.html**
+- **ハンズオン後アンケート** 
+  - Bob で新しいタスクを開始し、Agent mode で `/handson-survey` を実行すると、全11問のアンケートに対話形式で回答できます。回答は `inventory-app/アンケート_お名前.md` に保存されます。Skill の定義は [`inventory-app/.bob/skills/handson-survey/SKILL.md`](./inventory-app/.bob/skills/handson-survey/SKILL.md) です。
 
 ## 🎓 ハンズオンシナリオ概要
 

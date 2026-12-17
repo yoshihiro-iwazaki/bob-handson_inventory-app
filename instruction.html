@@ -512,6 +512,7 @@
                 <li><a href="#シナリオ3">シナリオ③ カスタムモード作成 &amp; 機能追加</a></li>
                 <li><a href="#シナリオ4">シナリオ④ Skills 作成 &amp; コードレビュー</a></li>
                 <li><a href="#optional-bobshell">オプション: Bob Shell ハンズオン</a></li>
+                <li><a href="#アンケート">ハンズオン後アンケート</a></li>
                 <li><a href="#トラブルシューティング">トラブルシューティング</a></li>
             </ol>
         </div>
@@ -633,6 +634,10 @@
         <h4>フォルダ構成</h4>
         
         <pre><code>inventory-app/
+├── .bob
+│   └── skills
+│       └── handson-survey
+│           └── SKILL.md　　　　　　　　　　#ハンズオン後アンケート用のSkill
 ├── data
 │   ├── history.csv
 │   └── products.csv
@@ -1442,7 +1447,38 @@ powershell -c "& ([scriptblock]::Create((irm -Uri https://bob.ibm.com/download/b
                 </tr>
             </tbody>
         </table>
-        
+
+        <h2 id="アンケート">ハンズオン後アンケート</h2>
+
+        <p>
+            <span class="badge badge-time">想定時間: 5分</span>
+            <span class="badge badge-mode">Mode: 🤖 Agent</span>
+        </p>
+
+        <p>ハンズオンお疲れさまでした。最後に、Bob と対話しながらアンケートにご回答ください。アンケート用の Skill（<code>.bob/skills/handson-survey/SKILL.md</code>）をあらかじめ用意しています。</p>
+
+        <h3>実施手順</h3>
+
+        <ol>
+            <li>Bob で新しいタスクを開始し、Agentic Chat を <strong>Agent mode</strong> に切り替えます。</li>
+            <li>チャットに次のコマンドを入力して実行します。</li>
+        </ol>
+
+        <div class="code-block-wrapper">
+            <span class="prompt-hint">✏️ 編集してコピーできます</span>
+            <textarea class="prompt-textarea" spellcheck="false" rows="1">/handson-survey</textarea>
+        </div>
+
+        <ol start="3">
+            <li>Bob が全11問を1問ずつ質問します。チャットで回答してください。</li>
+            <li>最後に回答内容がまとめて表示されます。内容を確認し、修正がなければ保存を了承してください。ファイルの書き込み許可を求められた場合は許可します。</li>
+            <li><code>inventory-app</code> 直下に <code>アンケート_お名前.md</code> が作成されます。このファイルを運営の案内に従って提出してください。</li>
+        </ol>
+
+        <div class="note">
+            <strong>💡 Note:</strong> <code>/handson-survey</code> が反応しない場合は、新しいタスクを開始してから再度お試しください。ファイルを保存できなかった場合は、チャットに表示された結果をコピーして <code>アンケート_お名前.md</code> として保存し、提出してください。
+        </div>
+
         <h2 id="トラブルシューティング">トラブルシューティング</h2>
         
         <h3>期待した出力が得られない場合</h3>
